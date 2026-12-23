@@ -233,9 +233,16 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800}
       <h2>Let's get your graduating class set up.</h2>
       <p>A 20-minute call is enough to walk through it. assetalign.net</p>
     </div>
-    <a class="btn" href="https://assetalign.net">Talk to AssetAlign</a>
+    <a class="btn" id="aaTalk" href="mailto:alex@assetalign.net?subject=Align%20Student%20-%20let%27s%20talk">Talk to AssetAlign</a>
   </div>
 </section>
+<script>
+  // Put the school's ?ref= into the email subject so replies say which school they came from.
+  (function(){ try{ var who=(new URLSearchParams(location.search).get('ref')||'').trim();
+    if(!who) return; var a=document.getElementById('aaTalk');
+    a.href='mailto:alex@assetalign.net?subject='+encodeURIComponent('Align Student - '+who)+'&body='+encodeURIComponent('Hi Alex,\n\nI saw the Align Student overview and would like to set up a time to talk.\n\n');
+  }catch(e){} })();
+</script>
 
 <footer class="band">
   <div class="wrap legal">
